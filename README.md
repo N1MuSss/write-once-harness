@@ -89,6 +89,10 @@ You need a Python 3.10+ project under git, ruff and pytest, and Claude Code 2.1.
 If you would rather do it by hand, copy the files as the table in `template/README.md` says (`dot-claude/` becomes
 `.claude/`) and copy `settings.json` last.
 
+Either way, type `python --version` in a terminal before you restart Claude Code. If it isn't found (Ubuntu often has
+only `python3`), change `"command": "python"` in all five hooks in `settings.json` to the command you have. Otherwise the
+guard blocks every call until you fix it outside Claude Code.
+
 ## Limits
 
 - The guard reads the text of a command. It is there for accidents, and a deliberate bypass gets through. The known ways
@@ -96,7 +100,8 @@ If you would rather do it by hand, copy the files as the table in `template/READ
   that runs Claude Code can't read them.
 - If your project has no tests, a green check tells you very little. A linter does not notice a wrong formula.
 - It knows only Python.
-- I have run it only on Windows. It should work on Linux and macOS, but nobody has checked.
+- I have run it only on Windows. A reader ran the kit's tests on Ubuntu 24.04 (WSL, Python 3.12) and all 527 passed.
+  Nobody has tried it in a live session on Linux yet, and macOS is unchecked.
 
 ## Documentation
 

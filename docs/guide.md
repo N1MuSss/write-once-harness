@@ -357,6 +357,7 @@ Read in the documentation (`code.claude.com/docs/en/`) on 2026-10-28 and again o
 
 ## Not checked
 
-- Linux and macOS: the kit was installed and tried only on Windows (2026-11-08, Claude Code 2.1.312).
+- Linux and macOS: the kit was installed and tried only on Windows (2026-11-08, Claude Code 2.1.312). The kit's tests
+  passed on Ubuntu 24.04 (WSL, Python 3.12) for a reader in December 2026; a live session there and macOS are unchecked.
 - The approval window of a project `.mcp.json` and the download of skills to a clean machine.
 - Whether `Read(//**/name/**)` for whole folders works: the documentation supports it, there was no live trial.
