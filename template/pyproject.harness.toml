@@ -1,0 +1,20 @@
+# Paste into the project's pyproject.toml.
+# An explicit rule set: without it ruff takes the defaults of its version, and the strictness changes with an update.
+# ruff checks the hooks in .claude/ together with the project's code: the harness is a critical zone. The kit's files are
+# clean under this rule set; with a wider one their findings go into the snapshot (`_ruff_snapshot.py --write`).
+# Your own folders to skip go into `extend-exclude`: `exclude` would replace ruff's list, which already has .venv, venv, node_modules, dist.
+[tool.ruff]
+target-version = "py311"  # the lowest version the project supports (`requires-python`)
+extend-exclude = ["build"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]      # if your tests live in another folder, add it: otherwise the gate runs only the kit's tests
+pythonpath = ["src"]       # for a src/ folder: without it the tests of a second copy of the tree check the code of the first one
+
+# Keep ruff and pytest in the project's dependencies. Uncomment and put in the ruff version: another version means another count
+# of findings and another snapshot. Install them with `<python> -m pip install --group dev` (pip 25.1 or later).
+# [dependency-groups]
+# dev = ["ruff==<version>", "pytest"]

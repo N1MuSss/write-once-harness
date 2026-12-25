@@ -1,0 +1,8 @@
+# What may be done for real. Only the human changes the flags, by hand.
+# Claude reads this file before an action in a critical zone (CLAUDE.md); on `false` it stops and asks.
+# .claude/hooks/deny.py forbids writing to it. In a project it lives as .claude/live-approvals.toml.
+
+[approvals]
+live_action = false             # an action with real money or the outside world: name your own
+production_deploy = false       # rolling out to a server
+destructive_operations = false  # operations on data that cannot be undone
